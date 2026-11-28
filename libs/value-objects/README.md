@@ -66,13 +66,14 @@ try {
 
 ### Primitives
 
-| Class         | Description                                                 |
-| ------------- | ----------------------------------------------------------- |
-| **`Text`**    | Non-empty string (trimmed)                                  |
-| **`Decimal`** | Finite number (rejects `NaN` / `Infinity`)                  |
-| **`Bool`**    | Boolean. Strict `'true'` / `'false'` parsing                |
-| **`Integer`** | Integer number                                              |
-| **`Uuid`**    | RFC 4122 UUID (versions 1-7). `create()` generates a new v4 |
+| Class         | Description                                                                                               |
+| ------------- | --------------------------------------------------------------------------------------------------------- |
+| **`Text`**    | Non-empty string (trimmed)                                                                                |
+| **`Decimal`** | Finite number (rejects `NaN` / `Infinity`)                                                                |
+| **`Bool`**    | Boolean. Strict `'true'` / `'false'` parsing                                                              |
+| **`Integer`** | Integer number                                                                                            |
+| **`Uuid`**    | RFC 4122 UUID (versions 1-7). `create()` generates a new v4                                               |
+| **`Email`**   | Email address. Shape (`local@domain.tld`) and length (254 total, 64 local part) checks, not full RFC 5322 |
 
 ### Numeric refinements
 
