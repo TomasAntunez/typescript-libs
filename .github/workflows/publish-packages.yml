@@ -40,6 +40,11 @@ on:
         required: false
         type: boolean
         default: false
+      mailer:
+        description: '@chuli-dev/mailer'
+        required: false
+        type: boolean
+        default: false
 
 jobs:
   publish:

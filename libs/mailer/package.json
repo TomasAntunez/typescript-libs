@@ -1,0 +1,84 @@
+{
+  "name": "@chuli-dev/mailer",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Provider-agnostic email sending for TypeScript, with an Amazon SES implementation",
+  "keywords": [
+    "mailer",
+    "email",
+    "ses",
+    "aws",
+    "ddd",
+    "typescript"
+  ],
+  "author": "chuli-dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TomasAntunez/typescript-libs.git",
+    "directory": "libs/mailer"
+  },
+  "homepage": "https://github.com/TomasAntunez/typescript-libs/tree/main/libs/mailer",
+  "bugs": {
+    "url": "https://github.com/TomasAntunez/typescript-libs/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "lint:check": "eslint . --max-warnings 0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./aws-ses": {
+      "import": {
+        "types": "./dist/esm/aws-ses/index.d.ts",
+        "default": "./dist/esm/aws-ses/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/aws-ses/index.d.ts",
+        "default": "./dist/cjs/aws-ses/index.js"
+      }
+    }
+  },
+  "peerDependencies": {
+    "@aws-sdk/client-sesv2": "^3.1179.0",
+    "@chuli-dev/errors": "*",
+    "@chuli-dev/value-objects": "*"
+  },
+  "peerDependenciesMeta": {
+    "@aws-sdk/client-sesv2": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@aws-sdk/client-sesv2": "^3.1179.0",
+    "@chuli-dev/errors": "*",
+    "@chuli-dev/eslint-config": "*",
+    "@chuli-dev/typescript-config": "*",
+    "@chuli-dev/value-objects": "*",
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^25.2.0",
+    "eslint": "^9.0.0",
+    "eslint-plugin-n": "^17.0.0",
+    "eslint-plugin-simple-import-sort": "^12.0.0",
+    "eslint-plugin-unused-imports": "^4.0.0",
+    "globals": ">=16",
+    "typescript-eslint": "^8.0.0"
+  },
+  "sideEffects": false
+}
