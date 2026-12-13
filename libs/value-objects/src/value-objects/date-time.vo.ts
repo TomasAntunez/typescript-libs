@@ -1,6 +1,7 @@
 import { InvalidValueError } from '../errors/invalid-value.error.js';
 import type { ValidateOptions } from '../interfaces/validate-options.js';
 
+import type { Integer } from './integer.vo.js';
 import { Text } from './text.vo.js';
 import { ValueObject } from './value-object.vo.js';
 
@@ -110,6 +111,40 @@ export class DateTime extends ValueObject {
 
   getMilliseconds(): number {
     return this.value.getUTCMilliseconds();
+  }
+
+  // The `add*` methods return a new instance; negative amounts subtract
+
+  addMilliseconds(amount: Integer): DateTime {
+    return this.addDuration(amount, 1);
+  }
+
+  addSeconds(amount: Integer): DateTime {
+    return this.addDuration(amount, 1_000);
+  }
+
+  addMinutes(amount: Integer): DateTime {
+    return this.addDuration(amount, 60_000);
+  }
+
+  addHours(amount: Integer): DateTime {
+    return this.addDuration(amount, 3_600_000);
+  }
+
+  addDays(amount: Integer): DateTime {
+    return this.addDuration(amount, 86_400_000);
+  }
+
+  addWeeks(amount: Integer): DateTime {
+    return this.addDuration(amount, 604_800_000);
+  }
+
+  private addDuration(amount: Integer, unitInMilliseconds: number): DateTime {
+    const units = amount.toNumber();
+
+    return new DateTime(
+      DateTime.validateTimestamp(this.value.getTime() + units * unitInMilliseconds),
+    );
   }
 
   toTimestamp(): number {
