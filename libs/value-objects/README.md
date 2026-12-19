@@ -59,10 +59,11 @@ try {
 
 ### Foundation
 
-| Class             | Description                                                         |
-| ----------------- | ------------------------------------------------------------------- |
-| **`ValueObject`** | Abstract marker base class for all Value Objects                    |
-| **`Primitive`**   | Abstract base for single-value primitives (string, number, boolean) |
+| Class             | Description                                                                                   |
+| ----------------- | --------------------------------------------------------------------------------------------- |
+| **`ValueObject`** | Abstract marker base class for all Value Objects                                              |
+| **`Primitive`**   | Abstract base for single-value primitives (string, number, boolean)                           |
+| **`EnumValue`**   | Abstract base for a value restricted to a fixed set of strings, declared in a static `VALUES` |
 
 ### Primitives
 

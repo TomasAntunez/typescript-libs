@@ -5,6 +5,7 @@ export { Bool } from './value-objects/bool.vo.js';
 export { DateTime } from './value-objects/date-time.vo.js';
 export { Decimal } from './value-objects/decimal.vo.js';
 export { Email } from './value-objects/email.vo.js';
+export { EnumValue } from './value-objects/enum-value.vo.js';
 export { Integer } from './value-objects/integer.vo.js';
 export { NegativeDecimal } from './value-objects/negative-decimal.vo.js';
 export { NegativeInteger } from './value-objects/negative-integer.vo.js';
