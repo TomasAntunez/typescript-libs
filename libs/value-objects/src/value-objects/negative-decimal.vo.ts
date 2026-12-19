@@ -4,7 +4,7 @@ import type { ValidateOptions } from '../interfaces/validate-options.js';
 import { Decimal } from './decimal.vo.js';
 
 export class NegativeDecimal extends Decimal {
-  static override validate(value: number, options: ValidateOptions = {}): void {
+  static override validate(this: void, value: number, options: ValidateOptions = {}): void {
     super.validate(value, options);
 
     if (value >= 0) {
@@ -14,7 +14,7 @@ export class NegativeDecimal extends Decimal {
     }
   }
 
-  static override validateString(value: string, options: ValidateOptions = {}): number {
+  static override validateString(this: void, value: string, options: ValidateOptions = {}): number {
     const parsed = super.validateString(value, options);
 
     if (parsed >= 0) {
@@ -26,12 +26,20 @@ export class NegativeDecimal extends Decimal {
     return parsed;
   }
 
-  static override fromNumber(value: number, options: ValidateOptions = {}): NegativeDecimal {
+  static override fromNumber(
+    this: void,
+    value: number,
+    options: ValidateOptions = {},
+  ): NegativeDecimal {
     NegativeDecimal.validate(value, options);
     return new NegativeDecimal(value);
   }
 
-  static override fromString(value: string, options: ValidateOptions = {}): NegativeDecimal {
+  static override fromString(
+    this: void,
+    value: string,
+    options: ValidateOptions = {},
+  ): NegativeDecimal {
     return new NegativeDecimal(NegativeDecimal.validateString(value, options));
   }
 }

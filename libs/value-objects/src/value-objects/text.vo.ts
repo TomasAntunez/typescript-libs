@@ -4,7 +4,7 @@ import type { ValidateOptions } from '../interfaces/validate-options.js';
 import { Primitive } from './primitive.vo.js';
 
 export class Text extends Primitive<string> {
-  static validate(value: string, options: ValidateOptions = {}): string {
+  static validate(this: void, value: string, options: ValidateOptions = {}): string {
     if (typeof value !== 'string') {
       throw new InvalidValueError(options.message ?? 'Value must be a string', {
         metadata: { value },

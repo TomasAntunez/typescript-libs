@@ -7,7 +7,7 @@ export class Email extends Text {
   // Up to 254 characters in total and 64 in the local part
   private static readonly REGEX = /^(?=.{1,254}$)[^\s@]{1,64}@[^\s@]+\.[^\s@]+$/;
 
-  static override validate(value: string, options: ValidateOptions = {}): string {
+  static override validate(this: void, value: string, options: ValidateOptions = {}): string {
     const trimmed = super.validate(value, options);
 
     if (!Email.REGEX.test(trimmed)) {

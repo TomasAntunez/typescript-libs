@@ -5,7 +5,7 @@ import { Primitive } from './primitive.vo.js';
 import { Text } from './text.vo.js';
 
 export class Bool extends Primitive<boolean> {
-  static validate(value: boolean, options: ValidateOptions = {}): void {
+  static validate(this: void, value: boolean, options: ValidateOptions = {}): void {
     if (typeof value !== 'boolean') {
       throw new InvalidValueError(options.message ?? 'Value must be a boolean', {
         metadata: { value },
@@ -13,7 +13,7 @@ export class Bool extends Primitive<boolean> {
     }
   }
 
-  static validateString(value: string, options: ValidateOptions = {}): boolean {
+  static validateString(this: void, value: string, options: ValidateOptions = {}): boolean {
     const trimmed = Text.validate(value, options);
 
     if (trimmed === 'true') {
@@ -33,7 +33,7 @@ export class Bool extends Primitive<boolean> {
     return new Bool(value);
   }
 
-  static fromString(value: string, options: ValidateOptions = {}): Bool {
+  static fromString(this: void, value: string, options: ValidateOptions = {}): Bool {
     return new Bool(Bool.validateString(value, options));
   }
 

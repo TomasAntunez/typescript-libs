@@ -5,7 +5,7 @@ import { Primitive } from './primitive.vo.js';
 import { Text } from './text.vo.js';
 
 export class Decimal extends Primitive<number> {
-  static validate(value: number, options: ValidateOptions = {}): void {
+  static validate(this: void, value: number, options: ValidateOptions = {}): void {
     if (!Number.isFinite(value)) {
       throw new InvalidValueError(options.message ?? 'Value must be a finite number', {
         metadata: { value },
@@ -13,7 +13,7 @@ export class Decimal extends Primitive<number> {
     }
   }
 
-  static validateString(value: string, options: ValidateOptions = {}): number {
+  static validateString(this: void, value: string, options: ValidateOptions = {}): number {
     const trimmed = Text.validate(value, options);
 
     const parsed = Number(trimmed);
@@ -26,12 +26,12 @@ export class Decimal extends Primitive<number> {
     return parsed;
   }
 
-  static fromNumber(value: number, options: ValidateOptions = {}): Decimal {
+  static fromNumber(this: void, value: number, options: ValidateOptions = {}): Decimal {
     Decimal.validate(value, options);
     return new Decimal(value);
   }
 
-  static fromString(value: string, options: ValidateOptions = {}): Decimal {
+  static fromString(this: void, value: string, options: ValidateOptions = {}): Decimal {
     return new Decimal(Decimal.validateString(value, options));
   }
 

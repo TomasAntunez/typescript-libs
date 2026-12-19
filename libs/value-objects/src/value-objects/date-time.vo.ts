@@ -18,7 +18,7 @@ export class DateTime extends ValueObject {
     this.value = value;
   }
 
-  static validateTimestamp(value: number, options: ValidateOptions = {}): Date {
+  static validateTimestamp(this: void, value: number, options: ValidateOptions = {}): Date {
     const parsed = new Date(value);
 
     // Rejects NaN, fractional and out-of-range (beyond ±8.64e15) values
@@ -31,7 +31,7 @@ export class DateTime extends ValueObject {
     return parsed;
   }
 
-  static validateString(value: string, options: ValidateOptions = {}): Date {
+  static validateString(this: void, value: string, options: ValidateOptions = {}): Date {
     const trimmed = Text.validate(value, options);
 
     if (DateTime.REGEX.test(trimmed)) {
@@ -49,11 +49,11 @@ export class DateTime extends ValueObject {
     );
   }
 
-  static fromTimestamp(value: number, options: ValidateOptions = {}): DateTime {
+  static fromTimestamp(this: void, value: number, options: ValidateOptions = {}): DateTime {
     return new DateTime(DateTime.validateTimestamp(value, options));
   }
 
-  static fromDate(value: Date, options: ValidateOptions = {}): DateTime {
+  static fromDate(this: void, value: Date, options: ValidateOptions = {}): DateTime {
     if (!(value instanceof Date) || Number.isNaN(value.getTime())) {
       throw new InvalidValueError(options.message ?? 'Value must be a valid date', {
         metadata: { value },
@@ -63,11 +63,11 @@ export class DateTime extends ValueObject {
     return new DateTime(new Date(value));
   }
 
-  static fromString(value: string, options: ValidateOptions = {}): DateTime {
+  static fromString(this: void, value: string, options: ValidateOptions = {}): DateTime {
     return new DateTime(DateTime.validateString(value, options));
   }
 
-  static create(): DateTime {
+  static create(this: void): DateTime {
     return new DateTime(new Date());
   }
 

@@ -6,7 +6,7 @@ import { Text } from './text.vo.js';
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-7][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 export class Uuid extends Text {
-  static override validate(value: string, options: ValidateOptions = {}): string {
+  static override validate(this: void, value: string, options: ValidateOptions = {}): string {
     const trimmed = super.validate(value, options);
 
     if (!UUID_REGEX.test(trimmed)) {
@@ -22,7 +22,7 @@ export class Uuid extends Text {
     return new Uuid(Uuid.validate(value, options));
   }
 
-  static create(): Uuid {
+  static create(this: void): Uuid {
     return new Uuid(crypto.randomUUID());
   }
 }
