@@ -21,6 +21,7 @@ A monorepo of focused, opinionated TypeScript libraries published under the `@ch
 | [`@chuli-dev/value-objects`](libs/value-objects)         | Value Object base classes and primitives for DDD-style TypeScript projects |
 | [`@chuli-dev/cli-kit`](libs/cli-kit)                     | Object-oriented building blocks for CLIs in TypeScript                     |
 | [`@chuli-dev/mailer`](libs/mailer)                       | Provider-agnostic email sending, with an Amazon SES implementation         |
+| [`@chuli-dev/logger`](libs/logger)                       | Structured JSON logging for TypeScript applications                        |
 
 Each package is published independently to npm. See its README for installation and usage.
 

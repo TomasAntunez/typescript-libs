@@ -1,0 +1,15 @@
+{
+  "extends": ["./tsconfig.json", "@chuli-dev/typescript-config/lib.cjs"],
+  "compilerOptions": {
+    "outDir": "dist/cjs",
+    "tsBuildInfoFile": ".tsbuildinfo.cjs"
+  },
+  "references": [
+    {
+      "path": "../errors/tsconfig.cjs.json"
+    },
+    {
+      "path": "../value-objects/tsconfig.cjs.json"
+    }
+  ]
+}

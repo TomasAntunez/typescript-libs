@@ -45,6 +45,11 @@ on:
         required: false
         type: boolean
         default: false
+      logger:
+        description: '@chuli-dev/logger'
+        required: false
+        type: boolean
+        default: false
 
 jobs:
   publish:

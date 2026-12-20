@@ -6,6 +6,7 @@
     { "path": "libs/value-objects/tsconfig.esm.json" },
     { "path": "libs/cli-kit/tsconfig.esm.json" },
     { "path": "libs/mailer/tsconfig.esm.json" },
+    { "path": "libs/logger/tsconfig.esm.json" },
     { "path": "apps/cli" },
     { "path": "apps/example" }
   ]

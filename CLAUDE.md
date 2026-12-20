@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-npm workspaces monorepo of shared TypeScript configuration/tooling libraries published to npm under the `@chuli-dev` scope. All packages are ESM-first (`"type": "module"`); `errors`, `value-objects`, `cli-kit` and `mailer` additionally ship a CommonJS build via conditional exports. Requires Node.js >= 20.
+npm workspaces monorepo of shared TypeScript configuration/tooling libraries published to npm under the `@chuli-dev` scope. All packages are ESM-first (`"type": "module"`); `errors`, `value-objects`, `cli-kit`, `mailer` and `logger` additionally ship a CommonJS build via conditional exports. Requires Node.js >= 20.
 
 ## Coding Principles
 
@@ -18,7 +18,7 @@ Never run `git commit` (or any other write operation against git history) on you
 
 ## Repository Layout
 
-- `libs/` — Published packages: `typescript-config`, `eslint-config`, `prettier-config`, `errors`, `value-objects`, `cli-kit`, `mailer`
+- `libs/` — Published packages: `typescript-config`, `eslint-config`, `prettier-config`, `errors`, `value-objects`, `cli-kit`, `mailer`, `logger`
 - `apps/` — Internal/private apps (`example`, `cli`) used to dogfood the libraries
 
 ## Common Commands
@@ -60,6 +60,7 @@ npm run lint:check --workspace=@chuli-dev/errors
 - **value-objects**: Same dual-build pattern as `errors`. DDD-style Value Object base classes and primitives. Cross-platform; declares `@chuli-dev/errors` as a `peerDependency` so consumers share a single instance across libs. References `errors` via TS project references for typecheck-aware builds.
 - **cli-kit**: Same dual-build pattern as `errors`. Object-oriented building blocks for CLIs (commands, arguments, options). Depends on `errors` and `value-objects`; references both via TS project references.
 - **mailer**: Same dual-build pattern as `errors`. Provider-agnostic email sending: the root entry exports the `SendEmailInput` model and the `EmailSender` interface; each provider lives behind its own subpath export (`./aws-ses` → `AwsSesEmailSender`) with its SDK as an optional peer dependency (`@aws-sdk/client-sesv2`), so the root entry never loads a provider SDK. Depends on `errors` and `value-objects`; references both via TS project references.
+- **logger**: Same dual-build pattern as `errors`. Structured JSON logging: application code builds a `Log` entity (`Log.createFromPrimitives`, which sets the timestamp; validated with value objects) and passes it to a `LogWriter`. The abstract `LogWriter` receives a `LogWriterConfig` value object (`levels`, the levels to write, and an optional `context`), drops logs of other levels and hands the rest to an abstract `persist`; its `withContext` returns a slim child writer (prototype-linked to its parent) that sets the context of every log that has none; `JsonLogWriter` extends it and prints each log as a JSON line with `console.log`, so another destination or format (e.g. a database) is another subclass. Cross-platform (`lib` tsconfig; ambient `console` declaration in `globals.d.ts`). It does not serialize errors. Depends on `errors` and `value-objects`; references both via TS project references.
 - **Build orchestration**: The root `build` script runs `tsc -b tsconfig.build.esm.json` and then `tsc -b tsconfig.build.cjs.json` as two separate processes, each building its flavor of the graph in topological order with incremental caching. They must stay separate: in a single `tsc -b` invocation, building the NodeNext `apps/cli` before the CJS projects poisons module resolution of `@chuli-dev/errors` for the CJS flavor on a clean tree (TypeScript 6.0), which is exactly what a fresh `npm ci` does. Each lib declares `composite: true` (via its preset) plus `references` to its sibling deps for the matching flavor (esm refs esm, cjs refs cjs). The internal `apps/cli` is also part of the graph so it can be invoked as a compiled `node dist/main.js` from build steps.
 - **Per-flavor `package.json`**: The `write-dist-package-jsons` command (in `apps/cli`) walks `libs/`, detects dual builds by the presence of both `tsconfig.esm.json` and `tsconfig.cjs.json`, and drops `{"type":"module"}` or `{"type":"commonjs"}` in each `dist/{esm,cjs}/`. Idempotent; `--clean` removes them.
 - **Libraries reference each other via workspace `"*"` versions** (e.g., `cli-kit` depends on `errors` and `value-objects` at runtime).
