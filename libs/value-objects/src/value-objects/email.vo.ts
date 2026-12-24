@@ -16,7 +16,7 @@ export class Email extends Text {
       });
     }
 
-    return trimmed;
+    return trimmed.toLowerCase();
   }
 
   static override fromString(this: void, value: string, options: ValidateOptions = {}): Email {
